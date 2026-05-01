@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 KING'S FOOD HUB - स्वाद जो दिल में बस जाए</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Cinzel:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* ✅ GLOBAL SMOOTH SCROLLING */
+        }
+
+        :root {
+            --dark-brown: #2b1b12;
+            --cream: #f5e6cc;
+            --muted-gold: #c8a96a;
+            --deep-maroon: #5a1f1f;
+            --warm-beige: #d9c2a6;
+            --soft-shadow: 0 8px 32px rgba(43, 27, 18, 0.4);
+            --glass-bg: rgba(245, 230, 204, 0.1);
+            --glass-border: rgba(245, 230, 204, 0.2);
+        }
+
+        body {
+            font-family: 'Noto Serif', serif;
+            background: var(--dark-brown);
+            color: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Background */
+        .cafe-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: url('https://img.freepik.com/premium-vector/kawaii-inspired-background-image-vibey-cafe-with-cozy-vibes-plants_385259933.jpg') center/cover;
+            filter: sepia(0.6) brightness(0.25) contrast(1.2) blur(1px) saturate(0.8);
+            z-index: -2;
+            opacity: 0.85;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(43, 27, 18, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cream);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+
+        .logo .crown { color: var(--muted-gold); margin-right: 0.5rem; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-links a:hover {
+            background: var(--glass-bg);
+            color: var(--muted-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--cream);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        }
+
+        .hero-subtitle {
+            font-family: 'Noto Serif', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--warm-beige);
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--muted-gold), #d4b373);
+            color: var(--dark-brown);
+            box-shadow: var(--soft-shadow);
+        }
+
+        .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(200, 169, 106, 0.4); }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: var(--cream);
+            border: 2px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--cream);
+            color: var(--dark-brown);
+            transform: translateY(-2px);
+        }
+
+        /* 🔥 MENU SECTIONS WITH IDs */
+        .menu-container {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--cream);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--muted-gold);
+        }
+
+        /* 🎯 CATEGORY NAVIGATION BAR */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .category-item {
+            padding: 1.2rem 2rem;
+            background: var(--glass-bg);
+            color: var(--cream);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(245,230,204,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .category-item:hover {
+            transform: translateY(-4px) scale(1.05);
+            border-color: var(--muted-gold);
+            box-shadow: 0 12px 35px rgba(200, 169, 106, 0.3);
+        }
+
+        .category-item:hover::before {
+            left: 100%;
+        }
+
+        .category-item.active {
+            background: linear-gradient(135deg, var(--muted-gold), #d4b373);
+            color: var(--dark-brown);
+            border-color: var(--cream);
+            box-shadow: 0 8px 25px rgba(200, 169, 106, 0.4);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(245,230,204,0.12), rgba(43,27,18,0.9));
+            border: 2px solid var(--glass-border);
+            border-radius: 25px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--soft-shadow);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.8rem 2.8rem;
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+        }
+
+        .menu-item:hover {
+            background: var(--glass-bg);
+            transform: translateX(12px);
+        }
+
+        .menu-item:last-child { border-bottom: none; }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            flex: 1;
+        }
+
+        .item-emoji {
+            font-size: 1.8rem;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--muted-gold);
+        }
+
+        .item-name { color: var(--cream); font-weight: 500; }
+
+        .item-right {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .item-price {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--muted-gold);
+            min-width: 70px;
+            text-align: right;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--muted-gold), #d4b373);
+            color: var(--dark-brown);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(200, 169, 106, 0.4);
+        }
+
+        .quantity-control {
+            display: none;
+            gap: 1rem;
+            align-items: center;
+            background: var(--glass-bg);
+            padding: 0.8rem 1.5rem;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .quantity-control.show { display: flex; }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--glass-border);
+            background: transparent;
+            color: var(--cream);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: var(--muted-gold);
+            color: var(--dark-brown);
+        }
+
+        .qty-display {
+            font-weight: 600;
+            color: var(--cream);
+            min-width: 28px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        /* Floating Cart & Modal styles remain same */
+        .floating-cart {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--muted-gold), #d4b373);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 12px 35px rgba(200, 169, 106, 0.4);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 1000;
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .floating-cart:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 20px 50px rgba(200, 169, 106, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .category-nav { gap: 1rem; }
+            .category-item { 
+                padding: 1rem 1.5rem; 
+                font-size: 1rem; 
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+            .menu-item { padding: 1.5rem 2rem; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <div class="cafe-bg"></div>
+
+    <nav class="navbar">
+        <div class="logo" onclick="scrollToTop()">👑 KING'S FOOD HUB</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="scrollToTop()">Home</a></li>
+            <li><a href="#menu-container">Menu</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero fade-in">
+        <h1>King's Food Hub</h1>
+        <p class="hero-subtitle">स्वाद जो दिल में बस जाए</p>
+        <div class="hero-buttons">
+            <a href="#menu-container" class="btn-primary">
+                ☕ View Menu
+            </a>
+            <a href="#" class="btn-secondary" onclick="toggleCart()">
+                🛒 Order Now
+            </a>
+        </div>
+    </section>
+
+    <!-- 🔥 MENU WITH SECTIONS & SMOOTH SCROLL -->
+    <div id="menu-container" class="menu-container fade-in">
+        
+        <!-- 🎯 CATEGORY NAVIGATION -->
+        <div class="category-nav">
+            <div class="category-item active" onclick="scrollToSection('chai-section')">
+                ☕ चाय
+            </div>
+            <div class="category-item" onclick="scrollToSection('coffee-section')">
+                ☕ कॉफ़ी
+            </div>
+            <div class="category-item" onclick="scrollToSection('nashta-section')">
+                🍟 नाश्ता
+            </div>
+            <div class="category-item" onclick="scrollToSection('all-section')">
+                सभी
+            </div>
+        </div>
+
+        <!-- ✅ SECTION 1: चाय -->
+        <div id="chai-section" class="menu-section">
+            <h2 class="section-title">☕ चाय</h2>
+            <div class="menu-grid" id="chai-grid"></div>
+        </div>
+
+        <!-- ✅ SECTION 2: कॉफ़ी -->
+        <div id="coffee-section" class="menu-section">
+            <h2 class="section-title">☕ कॉफ़ी</h2>
+            <div class="menu-grid" id="coffee-grid"></div>
+        </div>
+
+        <!-- ✅ SECTION 3: नाश्ता -->
+        <div id="nashta-section" class="menu-section">
+            <h2 class="section-title">🍟 नाश्ता</h2>
+            <div class="menu-grid" id="nashta-grid"></div>
+        </div>
+
+    </div>
+
+    <!-- Floating Cart -->
+    <div class="floating-cart" onclick="toggleCart()">
+        <i class="fas fa-shopping-basket" style="font-size: 1.4rem;"></i>
+        <div id="floatingCartCount" style="font-size: 0.85rem; margin-top: 2px;">0</div>
+    </div>
+
+    <!-- Cart Modal (same as before) -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3 class="cart-title">🛒 आपका ऑर्डर</h3>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <div class="total-row">
+                    <span>कुल:</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">🚀 Order लगाओ!</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Menu Data by Category
+        const menuData = {
+            chai: [
+                { id: 1, name: 'मसाला चाय', price: 25, emoji: '☕' },
+                { id: 2, name: 'कटिंग चाय', price: 15, emoji: '🍵' },
+                { id: 3, name: 'कुल्हड़ चाय', price: 30, emoji: '🫖' },
+                { id: 4, name: 'लस्सी', price: 45, emoji: '🥛' },
+                { id: 5, name: 'ग्रीन टी', price: 35, emoji: '🍵' }
+            ],
+            coffee: [
+                { id: 6, name: 'कोल्ड कॉफ़ी', price: 65, emoji: '☕' },
+                { id: 7, name: 'एस्प्रेसो', price: 80, emoji: '☕' },
+                { id: 8, name: 'कैपुचीनो', price: 75, emoji: '☕' }
+            ],
+            nashta: [
+                { id: 9, name: 'समोसा', price: 20, emoji: '🥟' },
+                { id: 10, name: 'कचौड़ी', price: 25, emoji: '🫓' },
+                { id: 11, name: 'पकोड़ा', price: 35, emoji: '🥟' },
+                { id: 12, name: 'बिस्किट', price: 15, emoji: '🍪' }
+            ]
+        };
+
+        let cart = [];
+
+        // ✅ SMOOTH SCROLL FUNCTION
+        function scrollToSection(sectionId) {
+            // Update active category
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.classList.toggle('active', item.onclick.toString().includes(sectionId));
+            });
+            
+            // Smooth scroll to section
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Menu Sections
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMenuSection('chai-grid', menuData.chai);
+            renderMenuSection('coffee-grid', menuData.coffee);
+            renderMenuSection('nashta-grid', menuData.nashta);
+            initScrollAnimations();
+        });
+
+        function renderMenuSection(containerId, items) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = items.map(product => `
+                <div class="menu-item" data-product-id="${product.id}">
+                    <div class="item-left">
+                        <div class="item-emoji">${product.emoji}</div>
+                        <span class="item-name">${product.name}</span>
+                    </div>
+                    <div class="item-right">
+                        <div class="item-price">₹${product.price}</div>
+                        <button class="add-btn" onclick="addToCart(${product.id})">जोड़ें</button>
+                        <div class="quantity-control">
+                            <button class="qty-btn" onclick="updateQuantity(${product.id}, -1)">−</button>
+                            <div class="qty-display" id="qty-${product.id}">1</div>
+                            <button class="qty-btn" onclick="updateQuantity(${product.id}, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cart Functions (same as before)
+        function addToCart(productId) {
+            // Find product from all sections
+            const product = Object.values(menuData).flat().find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast(`${product.emoji} ${product.name} जोड़ दिया!`);
+            
+            const item = document.querySelector(`[data-product-id="${productId}"]`);
+            const addBtn = item.querySelector('.add-btn');
+            const qtyControl = item.querySelector('.quantity-control');
+            
+            addBtn.style.opacity = '0';
+            setTimeout(() => {
+                addBtn.style.display = 'none';
+                qtyControl.classList.add('show');
+            }, 200);
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    document.getElementById(`qty-${productId}`).textContent = item.quantity;
+                    updateCartUI();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            
+            const item = document.querySelector(`[data-product-id="${productId}"]`);
+            const qtyControl = item.querySelector('.quantity-control');
+            const addBtn = item.querySelector('.add-btn');
+            
+            qtyControl.classList.remove('show');
+            addBtn.style.display = 'block';
+            setTimeout(() => addBtn.style.opacity = '1', 100);
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            document.getElementById('floatingCartCount').textContent = totalItems;
+            document.getElementById('cartTotal').textContent = `₹${totalPrice}`;
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML = '<div style="padding: 3rem 2.5rem; text-align: center; color: var(--warm-beige);">आपका कार्ट खाली है 😊</div>';
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="cart-item" style="display: flex; gap: 1.5rem; padding: 2rem 2.5rem; border-bottom: 1px solid var(--glass-border);">
+                        <div style="font-size: 2rem; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 15px; background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--muted-gold);">${item.emoji}</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 0.5rem;">${item.name}</div>
+                            <div style="color: var(--muted-gold); font-weight: 700;">₹${item.price} × ${item.quantity}</div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" style="background: none; border: none; color: #a67c00; cursor: pointer; font-size: 1.3rem; padding: 0.5rem; border-radius: 8px; transition: all 0.3s ease;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart() { document.getElementById('cartModal').classList.toggle('active'); }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function checkout() {
+            if (cart.length === 0) return showToast('पहले कुछ ऑर्डर करें!');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            showToast(`ऑर्डर सफल! कुल ₹${total} ✅`);
+            setTimeout(() => {
+                alert(`🎉 धन्यवाद!\nऑर्डर सफलतापूर्वक प्लेस हो गया!\nकुल: ₹${total}\n15 मिनट में डिलीवरी 📦`);
+                cart = []; updateCartUI(); toggleCart();
+            }, 1200);
+        }
+
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        document.getElementById('cartModal').addEventListener('click', e => {
+            if (e.target === e.currentTarget) toggleCart();
+        });
+    </script>
+</body>
+</html>
